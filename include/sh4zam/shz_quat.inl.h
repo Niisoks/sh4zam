@@ -163,8 +163,9 @@ SHZ_INLINE shz_quat_t shz_quat_slerp(shz_quat_t q, shz_quat_t p, float t) SHZ_NO
            giving us a sine that is guaranteed to be a positive value. */
         float s = shz_invf_fsrra(shz_sinf(phi));
         /* Add the two vectors, which have been scaled by their respective ratios. */
-        return shz_quat_add(shz_quat_scale(q1, shz_sinf((1.0f - t) * phi) * s),
-                            shz_quat_scale(p,  shz_sinf(t * phi) * s));
+        shz_quat_t result = shz_quat_add(shz_quat_scale(q1, shz_sinf((1.0f - t) * phi) * s),
+                                          shz_quat_scale(p,  shz_sinf(t * phi) * s));
+        return shz_quat_normalize(result);
     }
 
 	return q1;
